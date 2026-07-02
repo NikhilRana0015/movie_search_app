@@ -1,4 +1,4 @@
-// A completely free, public API mirror that requires NO API KEY
+
 const API_URL = `https://imdb.iamidiotareyoutoo.com/search?q=`;
 
 const searchForm = document.getElementById('search-form');
@@ -21,7 +21,6 @@ async function fetchMovies(searchTerm) {
         const response = await fetch(`${API_URL}${encodeURIComponent(searchTerm)}`);
         const data = await response.json();
 
-        // This API returns an object containing a 'description' array of items
         if (data && data.description && data.description.length > 0) {
             displayMovies(data.description);
             showMessage('');
@@ -38,8 +37,7 @@ async function fetchMovies(searchTerm) {
 
 function displayMovies(movies) {
     movies.forEach(movie => {
-        // Mapping the new API properties safely 
-        // (#TITLE = Title, #YEAR = Year, #IMG_POSTER = Poster image URL, #TYPE = Feature/Series)
+       
         const title = movie["#TITLE"] || "Unknown Title";
         const year = movie["#YEAR"] || "N/A";
         const type = movie["#TYPE"] || "Movie";
