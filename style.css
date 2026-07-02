@@ -1,0 +1,110 @@
+:root {
+    --bg-dark: #0B0F19;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.07);
+    --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-dark);
+    letter-spacing: -0.01em;
+}
+
+
+.text-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sleek Search Bar Customization */
+.search-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+    border-color: #3b82f6;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+}
+
+.search-box .form-control {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 14px 16px;
+    font-size: 1rem;
+}
+
+.search-box .form-control:focus {
+    box-shadow: none;
+    background: transparent;
+}
+
+.btn-search-submit {
+    background: var(--accent-gradient);
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 20px;
+    transition: opacity 0.2s ease;
+}
+
+.btn-search-submit:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+
+.movie-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+
+.poster-wrapper {
+    position: relative;
+    width: 100%;
+    padding-top: 150%; 
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+.poster-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.card-body-custom {
+    padding: 14px;
+}
+
+.movie-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.movie-meta {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
